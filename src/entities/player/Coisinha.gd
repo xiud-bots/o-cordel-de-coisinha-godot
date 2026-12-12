@@ -101,8 +101,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_released("interact") and DialogPanel.dialog_cooldown <= 0.0:
-		get_viewport().set_input_as_handled()
-		try_interact()
+		if try_interact():
+			get_viewport().set_input_as_handled()
 
 
 func perform_shout() -> void:
